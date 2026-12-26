@@ -117,7 +117,7 @@ Summary:	The Qt6 Svg library
 Summary(pl.UTF-8):	Biblioteka Qt6 Svg
 Name:		qt6-qtsvg
 Version:	6.12.1
-Release:	1
+Release:	0.1
 License:	LGPL v3 or GPL v2 or GPL v3 or commercial
 Group:		X11/Libraries
 Source0:	https://download.qt.io/official_releases/qt/6.12/%{version}/submodules/qtsvg-everywhere-src-%{version}.tar.xz

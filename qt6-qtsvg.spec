@@ -425,28 +425,12 @@ DESTDIR=$RPM_BUILD_ROOT %{__cmake} --install build/
 
 %if %{with doc}
 DESTDIR=$RPM_BUILD_ROOT %{__cmake} --build build/ --target install_docs
-
-# win32 only
-%{__rm} -r $RPM_BUILD_ROOT%{_docdir}/qt6-doc/activeqt*
-%{__rm} -r $RPM_BUILD_ROOT%{_docdir}/qt6-doc/qtdoc/activeqt*
-%{__rm} -r $RPM_BUILD_ROOT%{_docdir}/qt6-doc/qtdoc/qt-activex*
-
-# qtopenapi component not built yet (TODO)
-%{__rm} -r $RPM_BUILD_ROOT%{_docdir}/qt6-doc/qtopenapi
-%{__rm} $RPM_BUILD_ROOT%{_docdir}/qt6-doc/qtopenapi.qch
 %endif
 
 # kill unnecessary -L%{_libdir} from *.prl, *.pc
 %{__sed} -i -e "s,-L%{_libdir} \?,,g" \
 	$RPM_BUILD_ROOT%{_libdir}/*.prl \
 	$RPM_BUILD_ROOT%{_pkgconfigdir}/*.pc
-
-install -d $RPM_BUILD_ROOT%{_examplesdir}/qt6
-for dir in qt* ; do
-	[ -d $dir/examples ] || continue
-	mkdir -p $RPM_BUILD_ROOT%{_examplesdir}/qt6/$dir
-	cp -a $dir/examples/* $RPM_BUILD_ROOT%{_examplesdir}/qt6/$dir/
-done
 
 %clean
 rm -rf $RPM_BUILD_ROOT
